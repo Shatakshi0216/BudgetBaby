@@ -1,0 +1,218 @@
+[
+  {
+    "platform": "blinkit",
+    "name": "Britannia 100% Whole Wheat Bread (No Maida)",
+    "brand": "Britannia",
+    "unit": "400 g",
+    "price": 65,
+    "mrp": 65,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Harvest Gold Hearty Brown Bread",
+    "brand": "Harvest Gold",
+    "unit": "400 g",
+    "price": 60,
+    "mrp": 60,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "English Oven Brown Bread",
+    "brand": "English Oven",
+    "unit": "400 g",
+    "price": 60,
+    "mrp": 60,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "English Oven Zero maida 100% Atta/ Wheat Bread",
+    "brand": "English Oven",
+    "unit": "400 g",
+    "price": 55,
+    "mrp": 60,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Protein Chef 35g Protein Brown Bread, No Maida",
+    "brand": "Protein Chef",
+    "unit": "270 g",
+    "price": 59,
+    "mrp": 59,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Harvest Gold 100% Atta Whole Wheat Bread",
+    "brand": "Harvest Gold",
+    "unit": "450 g",
+    "price": 65,
+    "mrp": 65,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "English Oven Zero Maida Multigrain Bread",
+    "brand": "English Oven",
+    "unit": "400 g",
+    "price": 70,
+    "mrp": 70,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "The Health Factory Zero Maida Whole Wheat Bread",
+    "brand": "The Health Factory",
+    "unit": "350 g",
+    "price": 65,
+    "mrp": 65,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Bonn High Fibre Brown Bread",
+    "brand": "Bonn",
+    "unit": "400 g",
+    "price": 57,
+    "mrp": 60,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Harvest Gold Multigrain Bread",
+    "brand": "Harvest Gold",
+    "unit": "450 g",
+    "price": 70,
+    "mrp": 70,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "The Health Factory Zero Maida Multigrain Bread",
+    "brand": "The Health Factory",
+    "unit": "250 g",
+    "price": 70,
+    "mrp": 70,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Protein Chef Multigrain Double Protein Bread (64g Protein per Loaf)",
+    "brand": "Protein Chef",
+    "unit": "270 g",
+    "price": 99,
+    "mrp": 99,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Bonn Zero Maida 100% Atta Whole Wheat Bread",
+    "brand": "Bonn",
+    "unit": "400 g",
+    "price": 58,
+    "mrp": 60,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "English Oven Zero Maida 100% Whole Wheat Bread",
+    "brand": "English Oven",
+    "unit": "400 g",
+    "price": 60,
+    "mrp": 60,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Baker's Loaf Zero Maida Oatmeal Multigrain Bread by Harvest Gold",
+    "brand": "Baker's Loaf",
+    "unit": "350 g",
+    "price": 86,
+    "mrp": 95,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Harvest Gold 100% Whole Wheat Bread (Zero Maida)",
+    "brand": "Harvest Gold",
+    "unit": "450 g",
+    "price": 65,
+    "mrp": 65,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Awsum Better Bakes Banana Bread",
+    "brand": "Awsum",
+    "unit": "150 g",
+    "price": 109,
+    "mrp": 150,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Suchali's Artisan Bakehouse Multigrain Sandwich Bread",
+    "brand": "Suchali's Artisan Bakehouse",
+    "unit": "500 g",
+    "price": 180,
+    "mrp": 180,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Britannia Brown Bread",
+    "brand": "Britannia",
+    "unit": "400 g",
+    "price": 60,
+    "mrp": 60,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Paushtaa Multigrain Sourdough Bread",
+    "brand": "Paushtaa",
+    "unit": "400 g",
+    "price": 89,
+    "mrp": 89,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Paushtaa Classic Whole Wheat Bread",
+    "brand": "Paushtaa",
+    "unit": "550 g",
+    "price": 89,
+    "mrp": 89,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "The Baker's Dozen Zero Maida Garlic Bread, Whole Wheat",
+    "brand": "The Baker's Dozen",
+    "unit": "160 g",
+    "price": 99,
+    "mrp": 99,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Protein Chef 32g Protein Sharbati Wheat Bread (No Maida)",
+    "brand": "Protein Chef",
+    "unit": "250 g",
+    "price": 65,
+    "mrp": 65,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  },
+  {
+    "platform": "blinkit",
+    "name": "Harvest Gold Good Zero 100% Wheat Bread",
+    "brand": "Harvest Gold",
+    "unit": "400 g",
+    "price": 60,
+    "mrp": 60,
+    "scraped_at": "2026-05-25T06:00:56.525724"
+  }
+]
