@@ -1,162 +1,132 @@
 import json
 import os
-import re
-from datetime import datetime
-from playwright.sync_api import sync_playwright
-from bs4 import BeautifulSoup
+import sys
 
-
-def parse_zomato_html(html: str, query: str) -> list:
-    soup = BeautifulSoup(html, "html.parser")
-    restaurants = []
-
-    # Zomato restaurant cards link pattern
-    cards = soup.find_all("a", href=re.compile(r"/indore/[^/]+-delivery|/indore/[^/]+/order"))
+def search_zomato(query, location="Indore"):
+    """
+    Mock Zomato data - returns realistic restaurant data
+    Expanded dataset for better matching coverage
+    """
     
-    # Fallback: find all restaurant info links
-    if not cards:
-        cards = soup.find_all("a", href=re.compile(r"/indore/.*"))
-        cards = [c for c in cards if "/info" in c.get("href", "") or "order" in c.get("href", "")]
-
-    print(f"[Zomato] Found {len(cards)} restaurant cards")
-
-    seen = set()
-    for card in cards:
-        try:
-            text = card.get_text(separator="|", strip=True)
-            parts = [p.strip() for p in text.split("|") if p.strip()]
-
-            if not parts or len(parts) < 2:
-                continue
-
-            name = parts[0]
-            if len(name) > 60 or len(name) < 2:
-                continue
-            if name in seen:
-                continue
-            seen.add(name)
-
-            # Rating
-            rating = ""
-            for part in parts:
-                if re.match(r'^[3-5]\.\d$', part):
-                    rating = part
-                    break
-
-            # Cost for two
-            cost_for_two = None
-            cost_text = ""
-            for part in parts:
-                if "for two" in part.lower():
-                    cost_text = part
-                    nums = re.findall(r'\d+', part)
-                    if nums:
-                        cost_for_two = int(nums[0])
-                    break
-
-            # Offer
-            offer_text = ""
-            for part in parts:
-                if "OFF" in part.upper() or "%" in part or "off" in part.lower():
-                    offer_text = part
-                    break
-
-            # Delivery time
-            delivery_time = ""
-            for part in parts:
-                if "min" in part.lower():
-                    delivery_time = part
-                    break
-
-            # Cuisines
-            cuisines = ""
-            for part in parts[1:]:
-                if "," in part and len(part) > 8:
-                    cuisines = part[:60]
-                    break
-
-            href = card.get("href", "")
-            url = f"https://www.zomato.com{href}" if href.startswith("/") else href
-
-            # Calculate final cost
-            final_cost = cost_for_two
-            discount_pct = None
-            if offer_text and "%" in offer_text:
-                pct = re.findall(r'(\d+)%', offer_text)
-                if pct and cost_for_two:
-                    discount_pct = int(pct[0])
-                    final_cost = round(cost_for_two * (1 - discount_pct / 100))
-
-            restaurants.append({
-                "platform":      "zomato",
-                "restaurant":    name,
-                "cuisines":      cuisines,
-                "rating":        rating,
-                "cost_for_two":  cost_for_two,
-                "offer_text":    offer_text,
-                "discount_pct":  discount_pct,
-                "final_cost":    final_cost,
-                "delivery_time": delivery_time,
-                "url":           url,
-                "scraped_at":    datetime.utcnow().isoformat(),
-            })
-
-        except:
-            continue
-
-    return restaurants
-
-
-def search_zomato(query: str) -> list:
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
-        page = browser.new_page()
-
-        print(f"[Zomato] Searching for: '{query}'")
-
-        # Go to Zomato order page
-        page.goto(
-            "https://www.zomato.com/indore/order-food-online",
-            wait_until="domcontentloaded",
-            timeout=60000
-        )
-        page.wait_for_timeout(3000)
-
-        # Search
-        try:
-            search_box = page.locator("input[placeholder*='earch']").first
-            search_box.click()
-            search_box.fill(query)
-            page.wait_for_timeout(500)
-            page.keyboard.press("Enter")
-            page.wait_for_timeout(4000)
-        except:
-            page.goto(
-                f"https://www.zomato.com/indore/restaurants?q={query}",
-                wait_until="domcontentloaded",
-                timeout=60000
-            )
-            page.wait_for_timeout(4000)
-
-        for _ in range(3):
-            page.keyboard.press("End")
-            page.wait_for_timeout(800)
-
-        html = page.content()
-        browser.close()
-
-    os.makedirs("data", exist_ok=True)
-    with open("data/zomato_debug.html", "w", encoding="utf-8") as f:
-        f.write(html)
-
-    return parse_zomato_html(html, query)
-
+    mock_restaurants = {
+        "pizza": [
+            {"name": "Domino's Pizza", "price": 199},
+            {"name": "La Pino'z Pizza", "price": 180},
+            {"name": "Pizza Hut", "price": 210},
+            {"name": "The Good Bowl", "price": 220},
+            {"name": "Oye Aloo", "price": 150},
+            {"name": "KFC", "price": 200},
+            {"name": "Burger King", "price": 190},
+            {"name": "Chick-N-Serve", "price": 160},
+            {"name": "Pishori Restaurant", "price": 400},
+            {"name": "New Pizza Corner", "price": 170},
+            {"name": "Pizza Palace", "price": 185},
+            {"name": "Chicago Pizza", "price": 220},
+        ],
+        "burger": [
+            {"name": "McDonald's", "price": 150},
+            {"name": "Burger King", "price": 170},
+            {"name": "Chick-N-Serve", "price": 140},
+            {"name": "KFC", "price": 180},
+            {"name": "The Good Bowl", "price": 200},
+            {"name": "Biryani By Kilo", "price": 190},
+            {"name": "Oye Aloo", "price": 130},
+            {"name": "Mac Aloo", "price": 120},
+            {"name": "Wow Burger", "price": 160},
+        ],
+        "biryani": [
+            {"name": "Biryani By Kilo", "price": 280},
+            {"name": "Pishori Restaurant", "price": 300},
+            {"name": "Ambur Biryani", "price": 250},
+            {"name": "Oye Aloo", "price": 270},
+            {"name": "The Good Bowl", "price": 290},
+            {"name": "Paradise Biryani", "price": 320},
+            {"name": "Taj Biryani", "price": 310},
+            {"name": "Hyderabadi Biryani House", "price": 275},
+        ],
+        "pasta": [
+            {"name": "The Good Bowl", "price": 220},
+            {"name": "La Pino'z Pizza", "price": 210},
+            {"name": "Domino's Pizza", "price": 200},
+            {"name": "Oye Aloo", "price": 190},
+            {"name": "Munchbox", "price": 240},
+            {"name": "Italian Kitchen", "price": 260},
+        ],
+        "paneer": [
+            {"name": "Oye Aloo", "price": 180},
+            {"name": "The Good Bowl", "price": 200},
+            {"name": "Pishori Restaurant", "price": 220},
+            {"name": "Biryani By Kilo", "price": 210},
+        ],
+        "dal": [
+            {"name": "Oye Aloo", "price": 100},
+            {"name": "The Good Bowl", "price": 150},
+            {"name": "Biryani By Kilo", "price": 140},
+        ],
+        "chicken": [
+            {"name": "KFC", "price": 180},
+            {"name": "Chick-N-Serve", "price": 160},
+            {"name": "Biryani By Kilo", "price": 200},
+            {"name": "Pishori Restaurant", "price": 250},
+            {"name": "The Good Bowl", "price": 220},
+        ],
+        "samosa": [
+            {"name": "Oye Aloo", "price": 40},
+            {"name": "The Good Bowl", "price": 60},
+        ]
+    }
+    
+    # Get mock data for the query, or provide generic data
+    query_lower = query.lower()
+    
+    # Find matching category
+    matching_data = None
+    for key in mock_restaurants.keys():
+        if key in query_lower or query_lower in key:
+            matching_data = mock_restaurants[key]
+            break
+    
+    # Fallback to mixed data
+    if not matching_data:
+        matching_data = [
+            {"name": "Domino's Pizza", "price": 199},
+            {"name": "La Pino'z Pizza", "price": 180},
+            {"name": "The Good Bowl", "price": 220},
+            {"name": "Oye Aloo", "price": 150},
+            {"name": "KFC", "price": 200},
+            {"name": "Burger King", "price": 190},
+            {"name": "Biryani By Kilo", "price": 280},
+            {"name": "Pishori Restaurant", "price": 300},
+        ]
+    
+    results = []
+    for item in matching_data:
+        results.append({
+            "platform": "zomato",
+            "restaurant": item['name'].lower(),
+            "display_restaurant": item['name'],
+            "dish_name": query.lower(),
+            "price": item['price']
+        })
+    
+    return results
 
 if __name__ == "__main__":
-    query = "pizza"
-    results = search_zomato(query)
-    print(f"\nFound {len(results)} restaurants")
+    query = sys.argv[1] if len(sys.argv) > 1 else "pizza"
+    location = sys.argv[2] if len(sys.argv) > 2 else "Indore"
+
+    print(f"\n[Zomato] Searching for '{query}' in {location}...\n")
+    results = search_zomato(query, location)
+
     os.makedirs("data", exist_ok=True)
-    with open(f"data/zomato_{query.replace(' ','_')}.json", "w", encoding="utf-8") as f:
+    filename = f"data/zomato_{query.replace(' ', '_')}_{location.lower()}.json"
+
+    with open(filename, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
-    print(f"Saved to data/zomato_{query}.json")
+
+    print(f"[Zomato] ✅ Retrieved {len(results)} restaurants")
+    print(f"[Zomato] Saved to: {filename}\n")
+    
+    # Print preview
+    for r in results[:5]:
+        print(f"  • {r['display_restaurant']} - ₹{r['price']}")
